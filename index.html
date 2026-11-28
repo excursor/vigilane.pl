@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIGILANE P.S.A. – aplikacje / apps</title>
+<meta name="description" content="VIGILANE P.S.A. – tworzymy aplikacje na komputery, telefony i do przeglądarki. We build apps for computers, phones and the web.">
+<style>
+  :root {
+    --ink: #14213a;
+    --muted: #5b667a;
+    --line: #e3e7ee;
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --accent: #b45309;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf3; --muted: #9aa6b8; --line: #263249; --bg: #0e1626; --soft: #141f33; --accent: #f0a443; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+  header { margin-bottom: 48px; }
+  .mark { font-weight: 800; letter-spacing: 0.24em; font-size: 15px; color: var(--accent); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 14px 0 10px; font-weight: 700; }
+  .lead { color: var(--muted); margin: 0; }
+  h2 { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 44px 0 14px; font-weight: 700; }
+  .apps { display: grid; gap: 12px; }
+  .app { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: inherit; text-decoration: none; }
+  .app:hover { border-color: var(--accent); }
+  .app b { font-size: 18px; }
+  .app span { color: var(--muted); font-size: 15px; }
+  .app p { margin: 4px 0 0; }
+  a { color: var(--accent); }
+  .company { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 44px; }
+  .company p { margin: 0 0 6px; }
+  .en { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark">VIGILANE</div>
+    <h1>Tworzymy aplikacje na komputery, telefony i do przeglądarki.</h1>
+    <p class="lead">We build apps for computers, phones and the web.</p>
+  </header>
+
+  <h2>Aplikacje · Apps</h2>
+  <div class="apps">
+    <a class="app" href="https://github.com/excursor/relumine">
+      <b>Relumine</b> <span>· Windows</span>
+      <p>Zapala podświetlenie klawiatury laptopa ASUS po wybudzeniu. Darmowa, z otwartym kodem.</p>
+      <p class="en">Turns your ASUS laptop's keyboard backlight back on after sleep. Free and open source.</p>
+    </a>
+    <a class="app" href="https://vendidi.pl">
+      <b>Vendidi</b> <span>· vendidi.pl</span>
+      <p>Portal ogłoszeń: sprzedaż i wynajem nieruchomości.</p>
+      <p class="en">A listing portal for selling and renting real estate in Poland.</p>
+    </a>
+    <a class="app" href="https://oreagle.com">
+      <b>Oreagle</b> <span>· oreagle.com</span>
+      <p>Analiza pomiarów magnetometrem z drona.</p>
+      <p class="en">Analytics for drone magnetometer surveys.</p>
+    </a>
+  </div>
+
+  <h2>Kontakt · Contact</h2>
+  <p><a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a></p>
+
+  <div class="company">
+    <p><b>VIGILANE prosta spółka akcyjna</b> (VIGILANE P.S.A.)</p>
+    <p>Al. Wilanowska 115 lok. 27, 02-765 Warszawa, Polska</p>
+    <p>Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego</p>
+    <p>KRS 0001279778 · NIP 5214188162 · REGON 546233767 · kapitał akcyjny 1 000 zł</p>
+  </div>
+</main>
+</body>
+</html>
