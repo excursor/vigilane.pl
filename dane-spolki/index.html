@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dane spółki – VIGILANE P.S.A.</title>
+<meta name="description" content="Dane rejestrowe VIGILANE prosta spółka akcyjna: adres, KRS, NIP, REGON, sąd rejestrowy.">
+<link rel="canonical" href="https://vigilane.pl/dane-spolki/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213a'/%3E%3Cpath d='M17 18l15 30 15-30' fill='none' stroke='%23f0a443' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #14213a; --muted: #5b667a; --line: #e3e7ee; --bg: #ffffff; --accent: #b45309; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e8ecf3; --muted: #9aa6b8; --line: #263249; --bg: #0e1626; --accent: #f0a443; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  body [lang="en"] { display: none; }
+  html.en body [lang="pl"] { display: none; }
+  html.en body [lang="en"] { display: revert; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; }
+  .crumbs { font-size: 15px; color: var(--muted); }
+  .crumbs a { text-decoration: none; }
+  .mark { font-weight: 800; letter-spacing: .24em; color: var(--accent); }
+  .langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 13px/1 system-ui, sans-serif; letter-spacing: .06em; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 32px 0 20px; }
+  dl { margin: 0; display: grid; grid-template-columns: 220px 1fr; }
+  dt, dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: 15px; padding-right: 16px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { border-bottom: 0; padding-bottom: 0; } dd { padding-top: 2px; } }
+</style>
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (l === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="crumbs"><a class="mark" href="/">VIGILANE</a> <span aria-hidden="true">/</span> <span lang="pl">Dane spółki</span><span lang="en">Company details</span></div>
+    <div class="langs" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <h1><span lang="pl">Dane spółki</span><span lang="en">Company details</span></h1>
+  <dl>
+    <dt><span lang="pl">Firma</span><span lang="en">Company name</span></dt>
+    <dd>VIGILANE prosta spółka akcyjna (VIGILANE P.S.A.)</dd>
+    <dt><span lang="pl">Siedziba i adres</span><span lang="en">Registered office</span></dt>
+    <dd>Al. Wilanowska 115 lok. 27, 02-765 Warszawa, <span lang="pl">Polska</span><span lang="en">Poland</span></dd>
+    <dt><span lang="pl">Sąd rejestrowy</span><span lang="en">Registry court</span></dt>
+    <dd>Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego</dd>
+    <dt>KRS</dt>
+    <dd>0001279778</dd>
+    <dt>NIP</dt>
+    <dd>5214188162</dd>
+    <dt>REGON</dt>
+    <dd>546233767</dd>
+    <dt><span lang="pl">Kapitał akcyjny</span><span lang="en">Share capital</span></dt>
+    <dd><span lang="pl">1 000 zł</span><span lang="en">PLN 1,000</span></dd>
+    <dt>E-mail</dt>
+    <dd><a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a></dd>
+  </dl>
+
+  <footer><a href="/">← <span lang="pl">Wszystkie aplikacje VIGILANE</span><span lang="en">All VIGILANE apps</span></a></footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.langs button');
+    function set(l, save) {
+      root.classList.toggle('en', l === 'en');
+      root.lang = l;
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-lang') === l ? 'true' : 'false');
+      }
+      if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+    }
+    set(root.classList.contains('en') ? 'en' : 'pl', false);
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () { set(this.getAttribute('data-lang'), true); });
+    }
+  })();
+</script>
+</body>
+</html>
