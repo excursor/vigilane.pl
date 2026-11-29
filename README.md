@@ -1,3 +1,7 @@
 # vigilane.pl
 
-Strona VIGILANE P.S.A. – jeden plik `index.html`, bez budowania. Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME`.
+Strona VIGILANE P.S.A. z portfolio aplikacji spółki – jeden plik `index.html`, bez budowania, po polsku i angielsku (przełącznik PL/EN, domyślnie język przeglądarki).
+
+Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME` (`vigilane.pl`). DNS w OVH: rekordy A domeny na adresy GitHub Pages, `www` jako CNAME na `excursor.github.io` – GitHub przekierowuje www.vigilane.pl na vigilane.pl.
+
+Repozytorium jest publiczne – tylko informacje jawne (dane z KRS, opisy aplikacji).
