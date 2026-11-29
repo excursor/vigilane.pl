@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relumine – podświetlenie klawiatury ASUS po wybudzeniu · pobierz</title>
+<meta name="description" content="Relumine zapala podświetlenie klawiatury laptopa ASUS zaraz po wybudzeniu z uśpienia. Darmowy program dla Windows 10 i 11 (x64 i ARM64), z otwartym kodem. VIGILANE P.S.A.">
+<meta property="og:title" content="Relumine – podświetlenie klawiatury ASUS po wybudzeniu">
+<meta property="og:description" content="Darmowy program dla Windows: zapala podświetlenie klawiatury laptopa ASUS zaraz po wybudzeniu.">
+<meta property="og:image" content="https://vigilane.pl/relumine/relumine.png">
+<meta property="og:url" content="https://vigilane.pl/relumine/">
+<link rel="canonical" href="https://vigilane.pl/relumine/">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root {
+    --ink: #14213a; --muted: #5b667a; --line: #e3e7ee; --bg: #ffffff; --soft: #f5f7fa; --card: #ffffff;
+    --accent: #b45309; --btn: #14213a; --btn-ink: #ffffff; --glow: #f59e0b;
+    --shadow: 0 1px 2px rgba(20, 33, 58, .06), 0 6px 20px rgba(20, 33, 58, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8ecf3; --muted: #9aa6b8; --line: #263249; --bg: #0e1626; --soft: #111b2e; --card: #141f33;
+      --accent: #f0a443; --btn: #f0a443; --btn-ink: #14213a; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  body [lang="en"] { display: none; }
+  html.en body [lang="pl"] { display: none; }
+  html.en body [lang="en"] { display: revert; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; }
+  .crumbs { font-size: 15px; color: var(--muted); }
+  .crumbs a { text-decoration: none; }
+  .mark { font-weight: 800; letter-spacing: .24em; color: var(--accent); }
+  .langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 13px/1 system-ui, sans-serif; letter-spacing: .06em; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  .hero { display: grid; grid-template-columns: 148px 1fr; gap: 32px; align-items: center; padding: 36px 0 8px; }
+  .hero img { width: 148px; height: 148px; filter: drop-shadow(0 10px 30px rgba(245, 158, 11, .35)); }
+  h1 { font-size: clamp(36px, 6vw, 54px); line-height: 1.05; margin: 0 0 10px; letter-spacing: -.02em; }
+  .lead { margin: 0; color: var(--muted); font-size: 19px; }
+
+  .get { margin: 36px 0 8px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--soft);
+         display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 14px;
+         background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 18px; text-decoration: none; }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .meta b { color: var(--ink); }
+  .store { flex-basis: 100%; margin: 0; font-size: 14.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .hash { display: block; font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); word-break: break-all; margin-top: 4px; }
+
+  section { padding: 32px 0 4px; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 700; }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .steps li { counter-increment: s; position: relative; padding: 16px 18px 16px 60px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 15px; width: 28px; height: 28px; border-radius: 50%;
+                      display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #14213a; background: var(--glow); }
+  .steps b { display: block; }
+  .steps p { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+  kbd { font: 600 13px/1 system-ui, sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 2px 6px; background: var(--soft); color: var(--ink); }
+
+  .feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feat { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+  .feat b { display: block; margin-bottom: 2px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td + td { padding-left: 16px; white-space: nowrap; color: var(--muted); }
+  .ok { color: #15803d; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .ok { color: #4ade80; } }
+
+  details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; gap: 16px; padding-top: 12px; }
+    .hero img { width: 104px; height: 104px; }
+    .feats { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+    td + td { white-space: normal; }
+  }
+</style>
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (l === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="crumbs"><a class="mark" href="/">VIGILANE</a> <span aria-hidden="true">/</span> Relumine</div>
+    <div class="langs" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img src="relumine.png" alt="" width="148" height="148">
+    <div>
+      <h1>Relumine</h1>
+      <p class="lead">
+        <span lang="pl">Zapala podświetlenie klawiatury laptopa ASUS zaraz po wybudzeniu. Koniec z szukaniem klawisza <kbd>Fn</kbd> w ciemności.</span>
+        <span lang="en">Turns your ASUS laptop's keyboard backlight back on right after sleep. No more hunting for the <kbd>Fn</kbd> key in the dark.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="get">
+    <a class="btn" id="download" href="https://github.com/excursor/relumine/releases/latest/download/Relumine.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+      <span lang="pl">Pobierz Relumine</span><span lang="en">Download Relumine</span>
+    </a>
+    <div class="meta">
+      <span lang="pl">Wersja</span><span lang="en">Version</span> <b id="ver">1.1.0</b> · <span id="date"><span lang="pl">27.11.2026</span><span lang="en">27 Nov 2026</span></span><br>
+      <span lang="pl">Windows 10 i 11 · x64 i ARM64 (Snapdragon) · plik ZIP, </span><span lang="en">Windows 10 and 11 · x64 and ARM64 (Snapdragon) · ZIP file, </span><span id="size">192 KB</span>
+      <span class="hash" id="hash" hidden></span>
+    </div>
+    <p class="store">
+      <span lang="pl">Przygotowujemy też wersję ze Sklepu Microsoft. Podpisze ją Microsoft, więc Windows nie będzie ostrzegał przy instalacji, a Sklep sam ją zaktualizuje.</span>
+      <span lang="en">A Microsoft Store version is on its way. Microsoft will sign it, so Windows won't warn you during installation, and the Store will keep it up to date.</span>
+    </p>
+  </div>
+
+  <section>
+    <h2><span lang="pl">Instalacja w minutę</span><span lang="en">Set up in a minute</span></h2>
+    <ol class="steps">
+      <li>
+        <b><span lang="pl">Wypakuj ZIP do stałego folderu</span><span lang="en">Extract the ZIP to a permanent folder</span></b>
+        <p lang="pl">Na przykład <code>C:\Narzedzia\Relumine\</code>. Program nie ma instalatora i nie potrzebuje uprawnień administratora.</p>
+        <p lang="en">For example <code>C:\Tools\Relumine\</code>. There's no installer and no admin rights needed.</p>
+      </li>
+      <li>
+        <b><span lang="pl">Uruchom Relumine.exe</span><span lang="en">Run Relumine.exe</span></b>
+        <p lang="pl">Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij „Więcej informacji”, a potem „Uruchom mimo to”. To ostrzeżenie pojawia się przy programach bez podpisu cyfrowego.</p>
+        <p lang="en">If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. Windows shows this for programs without a digital signature.</p>
+      </li>
+      <li>
+        <b><span lang="pl">Gotowe</span><span lang="en">Done</span></b>
+        <p lang="pl">Ikona klawisza ze światełkiem pojawi się obok zegara (czasem pod strzałką <kbd>^</kbd>). Relumine sam uruchamia się razem z Windows.</p>
+        <p lang="en">A key-with-a-light icon appears next to the clock (sometimes under the <kbd>^</kbd> arrow). Relumine starts with Windows on its own.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Co robi</span><span lang="en">What it does</span></h2>
+    <div class="feats">
+      <div class="feat">
+        <b><span lang="pl">Światło od razu po wybudzeniu</span><span lang="en">Light right after wake</span></b>
+        <p lang="pl">Także po włączeniu ekranu, otwarciu klapy i odblokowaniu. Przy zamkniętej klapie nic nie zapala.</p>
+        <p lang="en">Also when the screen turns on, the lid opens or you unlock. With the lid closed it stays dark.</p>
+      </div>
+      <div class="feat">
+        <b><span lang="pl">Pilnuje, żeby nie zgasło</span><span lang="en">Keeps it on</span></b>
+        <p lang="pl">Przez 15 minut po wybudzeniu pierwsze dotknięcie klawiatury albo touchpada znów zapala podświetlenie.</p>
+        <p lang="en">For 15 minutes after wake, the first touch of the keyboard or touchpad lights it up again.</p>
+      </div>
+      <div class="feat">
+        <b><span lang="pl">Lekki i prywatny</span><span lang="en">Light and private</span></b>
+        <p lang="pl">Ok. 300 KB, nie łączy się z internetem i nie czyta, co piszesz.</p>
+        <p lang="en">About 300 KB, no internet connection, never reads what you type.</p>
+      </div>
+      <div class="feat">
+        <b><span lang="pl">Darmowy, z otwartym kodem</span><span lang="en">Free and open source</span></b>
+        <p lang="pl">Licencja MIT. Menu po polsku albo po angielsku, zależnie od języka Windows.</p>
+        <p lang="en">MIT License. Menu in English or Polish, following your Windows language.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Laptopy</span><span lang="en">Laptops</span></h2>
+    <table>
+      <tr><td>ASUS Zenbook A14 (Snapdragon X)</td><td class="ok"><span lang="pl">Działa</span><span lang="en">Works</span></td></tr>
+      <tr><td><span lang="pl">Inne ASUS na Snapdragonie (Zenbook, Vivobook) i klawiatury ROG</span><span lang="en">Other Snapdragon ASUS laptops (Zenbook, Vivobook) and ROG keyboards</span></td><td><span lang="pl">Powinien działać</span><span lang="en">Should work</span></td></tr>
+      <tr><td><span lang="pl">Większość ASUS z procesorem Intel lub AMD (TUF, Vivobook, Zenbook)</span><span lang="en">Most ASUS laptops with Intel or AMD (TUF, Vivobook, Zenbook)</span></td><td><span lang="pl">Powinien działać</span><span lang="en">Should work</span></td></tr>
+    </table>
+    <p style="font-size:15px;color:var(--muted)">
+      <span lang="pl">Sprawdź swój laptop: prawy przycisk na ikonie → „Mignij (test)”. Jeśli nic nie mignęło, wybierz „Diagnostyka…” i wyślij nam raport na <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>.</span>
+      <span lang="en">Check your laptop: right-click the icon → “Blink (test)”. If nothing blinks, choose “Diagnostics…” and send us the report at <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>.</span>
+    </p>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Pytania</span><span lang="en">Questions</span></h2>
+    <details>
+      <summary><span lang="pl">Jak odinstalować?</span><span lang="en">How do I uninstall it?</span></summary>
+      <p lang="pl">W menu ikony odznacz „Uruchamiaj z Windows” i wybierz „Zakończ”. Potem usuń folder programu i folder <code>%LOCALAPPDATA%\Relumine\</code>.</p>
+      <p lang="en">In the icon menu, untick “Start with Windows” and choose “Exit”. Then delete the program folder and <code>%LOCALAPPDATA%\Relumine\</code>.</p>
+    </details>
+    <details>
+      <summary><span lang="pl">Jak zaktualizować?</span><span lang="en">How do I update?</span></summary>
+      <p lang="pl">Zakończ Relumine, pobierz nowy ZIP z tej strony i wypakuj go w to samo miejsce. Ustawienia zostają.</p>
+      <p lang="en">Exit Relumine, download the new ZIP from this page and extract it to the same place. Your settings stay.</p>
+    </details>
+    <details>
+      <summary><span lang="pl">Czy to program firmy ASUS?</span><span lang="en">Is this an ASUS program?</span></summary>
+      <p lang="pl">Nie. Relumine jest niezależny i nie jest związany z firmą ASUS ani przez nią zatwierdzony. ASUS, Zenbook, Vivobook, TUF i ROG są znakami towarowymi ASUSTeK Computer Inc.</p>
+      <p lang="en">No. Relumine is independent and not affiliated with or endorsed by ASUS. ASUS, Zenbook, Vivobook, TUF and ROG are trademarks of ASUSTeK Computer Inc.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>© 2026 VIGILANE P.S.A. · <span lang="pl">licencja MIT</span><span lang="en">MIT License</span> · <a href="https://github.com/excursor/relumine"><span lang="pl">kod źródłowy</span><span lang="en">source code</span></a></p>
+    <p><a href="/">← <span lang="pl">Wszystkie aplikacje VIGILANE</span><span lang="en">All VIGILANE apps</span></a></p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.langs button');
+    function set(l, save) {
+      root.classList.toggle('en', l === 'en');
+      root.lang = l;
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-lang') === l ? 'true' : 'false');
+      }
+      if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+    }
+    set(root.classList.contains('en') ? 'en' : 'pl', false);
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () { set(this.getAttribute('data-lang'), true); });
+    }
+
+    // Najnowsze wydanie: numer, data, rozmiar i SHA-256 pliku. Bez odpowiedzi zostają wartości wpisane wyżej,
+    // a przycisk i tak pobiera najnowszy Relumine.zip.
+    fetch('https://api.github.com/repos/excursor/relumine/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.tag_name) return;
+        var zip = null;
+        for (var i = 0; i < (rel.assets || []).length; i++) if (rel.assets[i].name === 'Relumine.zip') zip = rel.assets[i];
+        if (!zip) return;
+        document.getElementById('ver').textContent = rel.tag_name.replace(/^v/, '');
+        document.getElementById('download').href = zip.browser_download_url;
+        var d = new Date(rel.published_at);
+        if (!isNaN(d)) {
+          var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          var dd = d.getDate(), mm = d.getMonth(), yy = d.getFullYear();
+          document.getElementById('date').innerHTML =
+            '<span lang="pl">' + dd + '.' + (mm < 9 ? '0' : '') + (mm + 1) + '.' + yy + '</span>' +
+            '<span lang="en">' + dd + ' ' + months[mm] + ' ' + yy + '</span>';
+        }
+        if (zip.size) document.getElementById('size').textContent = Math.max(1, Math.round(zip.size / 1024)) + ' KB';
+        if (zip.digest && /^sha256:/.test(zip.digest)) {
+          var h = document.getElementById('hash');
+          h.textContent = 'SHA-256: ' + zip.digest.slice(7);
+          h.hidden = false;
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>
