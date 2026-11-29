@@ -132,11 +132,10 @@
   }
 </style>
 <script>
-  // Język przed narysowaniem strony: zapamiętany wybór albo język przeglądarki
+  // Język przed narysowaniem strony: domyślnie polski, angielski tylko po wybraniu EN (zapamiętane)
   (function () {
     var l = null;
     try { l = localStorage.getItem('lang'); } catch (e) {}
-    if (!l) l = /^pl\b/i.test(navigator.language || '') ? 'pl' : 'en';
     if (l === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
   })();
 </script>
